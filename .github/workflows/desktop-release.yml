@@ -34,7 +34,9 @@ jobs:
           [ "$GITHUB_REF_NAME" = "desktop-v$version" ] ||
             { echo "::error::tag $GITHUB_REF_NAME but desktop/package.json says $version"; exit 1; }
       - run: npm ci
-      - run: npm test
+      # The runner has two slow cores: the heavier kernel tests overran the
+      # suite's 20 s limit there (0.15.0, reOffsetFaces) while passing locally.
+      - run: npx vitest run --testTimeout=120000
       - run: npm ci
         working-directory: desktop
       - run: npm run dist -- --publish never
