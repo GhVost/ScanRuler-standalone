@@ -1,7 +1,7 @@
 {
   "name": "scanruler-desktop",
   "private": true,
-  "version": "0.15.0",
+  "version": "0.15.0-2",
   "description": "ScanRuler desktop wrapper",
   "author": "Stefan Hermann (CNC Kitchen)",
   "license": "AGPL-3.0-only",
