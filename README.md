@@ -90,7 +90,7 @@ point, and the thin walls light up red.
 
 ### 2D Measure
 
-Drop in a **flatbed scan** of a flat part (PNG or JPEG) or pick a
+Drop in a **flatbed scan** of a flat part (PNG, JPEG or PDF) or pick a
 **section** cut through the 3D scan. Edges are detected to subpixel
 accuracy. Fit **points, lines, circles, arcs and splines** to them with a
 click, a box or picked points, dimension between them, and export the sheet
@@ -151,9 +151,9 @@ files, projects and agent answers stay in millimetres.
 
 | | Formats |
 | --- | --- |
-| **Scan** | STL, PLY, OBJ (with its `.mtl` and texture, in colour), 3MF, STEP |
-| **Reference part** | STL, PLY, OBJ, 3MF, STEP (tessellated in the browser by [meshStep](https://github.com/CNCKitchen/meshStep)) |
-| **Flatbed image** | PNG, JPEG (the file's dpi is read as a working scale) |
+| **Scan** | STL, PLY, OBJ (with its `.mtl` and texture, in colour), 3MF, GLB (in colour), STEP |
+| **Reference part** | STL, PLY, OBJ, 3MF, GLB, STEP (tessellated in the browser by [meshStep](https://github.com/CNCKitchen/meshStep)) |
+| **Flatbed image** | PNG, JPEG, PDF (the file's dpi — a PDF's, from the size the scan is drawn at on its page — is read as a working scale) |
 | **Project** | `.scanruler`: a plain zip of the input files and `project.json` |
 | **Elements** | STEP (AP214) as analytic geometry: solids and faces, or construction surfaces |
 | **Scan** | STL or 3MF mesh; PLY or XYZ point cloud with normals, in the pose it is aligned to |
@@ -161,6 +161,20 @@ files, projects and agent answers stay in millimetres.
 | **Reports** | Plain text to the clipboard (*Copy summary*, *Copy report*) |
 
 ## Good to know
+
+- **Project revision names**: Save suggests `Part-001.scanruler`, then `-002`,
+  continuing from the opened file or last successfully dispatched save in this
+  session. Opening `Part-9.scanruler` suggests `Part-010.scanruler`; numbering
+  continues past 999. Renaming the project starts a new sequence. No folders
+  are scanned, so higher revisions elsewhere are not detected. Browser download
+  settings still control locations, overwrite prompts and any renamed filename.
+  ScanRuler cannot detect download cancellation or a filename changed in a
+  browser save dialog; reopen that saved file to continue its chosen name.
+  Recovery starts from the project title, not a synthetic checkpoint filename.
+  This feature does not require the separate remembered-location contribution.
+  Agent commands returning project bytes keep their existing unnumbered names.
+  **Settings → Files → Number saved projects** switches the numbering off: every
+  save then suggests the project's own name.
 
 - **Activity status** (bottom left): **READY** means no tracked work is active;
   **WORKING** names the active phase and shows a percentage only when measured.
@@ -449,8 +463,8 @@ it as well. The one third-party exception is Reverse engineer's CAD kernel,
 CASCADE exception): it is loaded as a separate, replaceable file, not linked,
 and keeps its own license.
 
-scanruler.com also carries a workspace in beta that is not in this repository
-and not under this license.
+scanruler.com also carries workspaces that are not in this repository and not
+under this license.
 
 The bundled fonts are under SIL OFL 1.1 (license files in
 [public/fonts/](public/fonts/)). The colour maps other than jet are the tables

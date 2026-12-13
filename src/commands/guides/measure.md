@@ -47,7 +47,7 @@ This guide is the workflow and the judgement. **measure-reference** has every co
 - **Regions by hand:** `scan_query { box | near, normal }` returns the vertices facing a direction; `element_fit_marked` fits exactly those. Use it for a face the seeded fit leaks off, and take the whole face — a fit on one well-scanned patch can be off elsewhere.
 - **Designed directions:** `orient: { to, relation }` holds a fitted element square to or in a reference plane, as designed; the measured fit is kept beside it. Use it only where the drawing says so, and report it.
 - **Designed sizes:** `assumed` draws and exports a sphere, cylinder or circle at its nominal diameter; it is still reported as measured.
-- **Known balls:** a precision sphere (a gauge ball, a ballbar's) whose diameter is known: fit it with `knownDiameter` — it holds the diameter and fits the centre alone, which keeps the centre right on a ball scanned only partly. Read `fit.held.freeDiameter` against it: a scan reading off by some µm moves a held centre by about as much towards the scanned side. On a ball scanned all round, the free fit is as good. Write down which was used.
+- **Known balls:** a precision sphere (a gauge ball, a ballbar's) whose diameter is known: fit it with `knownDiameter` — it holds the diameter and fits the centre alone, which keeps the centre right on a ball scanned only partly. Read `fit.held.freeDiameter` against it: a scan reading off by some µm moves a held centre by about as much towards the scanned side. On a ball scanned all round, the free fit is as good. A cylinder takes `knownDiameter` the same way (a gauge pin, a reamed bore): the axis alone is fitted. Write down which was used.
 - **Constructions:** `element_construct` — midplanes, offsets, intersections (line-plane-plane, point-line-plane), circles where a plane cuts a cylinder, planes from typed-in numbers. A section stands in any plane's slot as the plane it was cut on.
 - **Points on the surface:** `scan_nearest` checks a place lies on the scan before fitting there.
 - Batch runs of fits and point probes with `scanruler_batch`.
@@ -77,7 +77,7 @@ This guide is the workflow and the judgement. **measure-reference** has every co
 
 ## 6. Deviation against a reference
 
-- `deviation_open_reference` with the reference part's path (STEP, STL, PLY, OBJ or 3MF; `units` for those without). It replaces any reference there was.
+- `deviation_open_reference` with the reference part's path (STEP, STL, PLY, OBJ, 3MF or GLB; `units` for those without). It replaces any reference there was.
 - **Align:** `deviation_align`.
   - `mode: "auto"` finds the pose on its own — a best fit over the whole part. It spreads a real error over everything: a shifted bore makes the whole part read slightly off.
   - `mode: "points"` starts from three or more pairs of the same point on scan and reference, then refines — for symmetric parts where auto may pick a wrong turn.

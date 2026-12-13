@@ -55,7 +55,7 @@ const open: Command<{ bytes: Uint8Array; name: string; units?: MeshUnits; discar
   name: 'open',
   title: 'Open a scan',
   description:
-    'Open a mesh as the scan to measure — STL, PLY, OBJ or 3MF, or a STEP part cut into triangles — in place of the one there is; everything measured on the old one goes with it, so it refuses while the session holds measurements unless discard is true (the refusal names what is held). A reference part opened from a file stays, its alignment and maps gone (referenceKept); one made from the session’s own work goes (referenceDropped). Returns the scan: name, units, vertex and triangle counts, bounding box, centre and diagonal (size), mm. Not undoable: a new scan starts a new history.',
+    'Open a mesh as the scan to measure — STL, PLY, OBJ, 3MF or GLB, or a STEP part cut into triangles — in place of the one there is; everything measured on the old one goes with it, so it refuses while the session holds measurements unless discard is true (the refusal names what is held). A reference part opened from a file stays, its alignment and maps gone (referenceKept); one made from the session’s own work goes (referenceDropped). Returns the scan: name, units, vertex and triangle counts, bounding box, centre and diagonal (size), mm. Not undoable: a new scan starts a new history.',
   input: obj(
     {
       bytes: bytes('The file’s contents.'),
@@ -510,7 +510,7 @@ function deviationValues() {
   const values = d.source === 'element' ? maps.elementField.current : maps.deviation.current
   const ready = d.source === 'element' ? d.elementStatus === 'ready' : d.mapStatus === 'ready'
   if (!ready || !values) throw new CommandError('invalid_state', 'There is no deviation map to read — deviation.align measures one against the reference part, deviation.set_target one against an element.')
-  return { values, search: d.maxDistance, source: d.source, range: d.range }
+  return { values, search: d.maxDistance, source: d.source, range: d.range, rangeLow: d.rangeLow }
 }
 
 /** The grid of rays a map is read over: looking along an axis, or square
@@ -833,7 +833,7 @@ const heightmap: Command<{
     // A deviation in the workspace's own colours over its range; a relief
     // even about zero; a height from its lowest to its highest.
     const reach = Math.max(Math.abs(lo), Math.abs(hi)) || 1
-    const [low, high] = !valued ? [0, 1] : dev ? [-dev.range, dev.range] : of === 'relief' ? [-reach, reach] : [lo, hi]
+    const [low, high] = !valued ? [0, 1] : dev ? [dev.rangeLow ?? -dev.range, dev.range] : of === 'relief' ? [-reach, reach] : [lo, hi]
     const what = of === 'height' ? (frame ? 'Height' : names[k].toUpperCase()) : of === 'deviation' ? 'Deviation' : 'Relief'
     const png = await heightPicturePng({
       values,
