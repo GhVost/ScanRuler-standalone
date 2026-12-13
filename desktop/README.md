@@ -50,6 +50,21 @@ git pull upstream main
 
 then bump `desktop/package.json` to the new version, rebuild and test.
 
+## Driving it from an agent
+
+The app pairs with `scanruler-mcp` (`../mcp`) like a browser tab, except that
+the pairing link opens the website, so enter the pairing by hand once:
+
+1. `node ../mcp/bin/scanruler-mcp.js --pair` prints the port (7317) and the
+   token. Both stay the same between runs.
+2. In the app: Settings → Agents, enter them, switch on "Local agent
+   connection" and accept the notice.
+
+From then on the app connects whenever an agent has the server running, and
+tries again every few seconds while none does. `main.cjs` drops the Origin
+header on loopback WebSocket requests: the server refuses an `app://` page,
+and admits a connection without an Origin by the token alone.
+
 ## Differences from scanruler.com
 
 - Short links (`/s/<name>`) need the website and do not open here.

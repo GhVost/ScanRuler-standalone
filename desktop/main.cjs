@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Serves the Vite build over app:// (not file://) so module workers, wasm and fetch work as on the web.
-const { app, BrowserWindow, protocol, net, shell, dialog } = require('electron')
+const { app, BrowserWindow, protocol, net, shell, dialog, session } = require('electron')
 const path = require('node:path')
 const fs = require('node:fs')
 const { pathToFileURL } = require('node:url')
@@ -17,6 +17,15 @@ app.whenReady().then(() => {
     let file = path.normalize(path.join(root, rel))
     if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) file = path.join(root, 'index.html')
     return net.fetch(pathToFileURL(file).toString())
+  })
+
+  // scanruler-mcp admits browser pages from scanruler.com and http(s) loopback only, and an
+  // app:// origin cannot be added (Node reads it as "null"). A connection with no Origin is
+  // taken as a local program and admitted by the pairing token alone, so drop it for loopback.
+  session.defaultSession.webRequest.onBeforeSendHeaders({ urls: ['ws://*/*'] }, (details, done) => {
+    const { hostname } = new URL(details.url)
+    if (hostname === '127.0.0.1' || hostname === 'localhost' || hostname === '[::1]') delete details.requestHeaders.Origin
+    done({ requestHeaders: details.requestHeaders })
   })
 
   const win = new BrowserWindow({ width: 1400, height: 900, autoHideMenuBar: true })
