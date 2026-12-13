@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-# The Windows desktop build, for releases only: push a tag desktop-v<version>
+# The desktop builds (Windows, then Linux), for releases only: push a tag desktop-v<version>
 # (the version desktop/package.json carries) and the tests run, the portable
-# exe and the installer are built, and both are attached to a GitHub release
-# of that tag. Everyday builds are made locally (desktop/README.md).
+# exe and the installer are built and attached to a GitHub release of that
+# tag; the Linux AppImage is added to it after. Everyday builds are made locally (desktop/README.md).
 name: Desktop release
 
 on:
@@ -45,4 +45,28 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" desktop/release/*.exe \
             --title "ScanRuler desktop ${GITHUB_REF_NAME#desktop-v}" \
-            --notes "Windows build of ScanRuler ${GITHUB_REF_NAME#desktop-v}: a portable exe (no install) and an installer. Not code-signed: Windows SmartScreen warns on first run (More info → Run anyway)."
+            --notes "ScanRuler ${GITHUB_REF_NAME#desktop-v} as a desktop app. Windows: a portable exe (no install) and an installer; not code-signed, so SmartScreen warns on first run (More info → Run anyway). Linux: an AppImage (chmod +x, then run; added a few minutes after the Windows files)."
+
+  # After the Windows job, which made the release: the AppImage is added to it.
+  linux:
+    needs: windows
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            desktop/package-lock.json
+      - run: npm ci
+      - run: npm ci
+        working-directory: desktop
+      - run: npm run dist:linux -- --publish never
+        working-directory: desktop
+      - name: Add the AppImage to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" desktop/release/*.AppImage

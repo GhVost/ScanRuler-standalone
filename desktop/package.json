@@ -1,14 +1,15 @@
 {
   "name": "scanruler-desktop",
   "private": true,
-  "version": "0.11.2",
+  "version": "0.15.0",
   "description": "ScanRuler desktop wrapper",
   "author": "Stefan Hermann (CNC Kitchen)",
   "license": "AGPL-3.0-only",
   "main": "main.cjs",
   "scripts": {
     "start": "electron .",
-    "dist": "npm --prefix .. run build && electron-builder --win portable nsis"
+    "dist": "npm --prefix .. run build && electron-builder --win portable nsis",
+    "dist:linux": "npm --prefix .. run build && electron-builder --linux AppImage"
   },
   "build": {
     "appId": "com.cnckitchen.scanruler",
@@ -24,6 +25,11 @@
     ],
     "win": {
       "icon": "icon.png"
+    },
+    "linux": {
+      "icon": "icon.png",
+      "category": "Graphics",
+      "artifactName": "ScanRuler-${version}.${ext}"
     },
     "directories": {
       "output": "release"

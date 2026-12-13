@@ -1,7 +1,7 @@
-# ScanRuler desktop (Windows)
+# ScanRuler desktop (Windows, Linux)
 
 An Electron wrapper that runs the ScanRuler web app as a standalone Windows
-program, fully offline. It serves the Vite build from `../dist` over an
+program (and a Linux AppImage), fully offline. It serves the Vite build from `../dist` over an
 `app://` scheme so the workers and WebAssembly modules load as on the web.
 
 ## Build
@@ -17,6 +17,9 @@ Output in `desktop/release/`:
 
 - `ScanRuler <version>.exe` — portable, no install
 - `ScanRuler Setup <version>.exe` — installer
+
+On Linux, `npm run dist:linux` builds `ScanRuler-<version>.AppImage`
+instead (an AppImage cannot be built on Windows).
 
 `npm start` runs the app from `../dist` without packaging.
 
@@ -35,7 +38,7 @@ git push origin desktop-v0.9.2
 
 The [Desktop release](../.github/workflows/desktop-release.yml) workflow
 runs the tests, builds both exes on Windows and attaches them to a GitHub
-release of that tag.
+release of that tag, then builds the AppImage on Linux and adds it.
 
 ## Upstream updates
 
